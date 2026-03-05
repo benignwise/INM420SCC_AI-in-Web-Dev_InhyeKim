@@ -1,0 +1,312 @@
+/* ───────────────────────────────────────────
+   User Persona Card – Sarah
+   Pure CSS (no frameworks)
+   ─────────────────────────────────────────── */
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f1b2d;
+  --fg: #f0f0f0;
+  --accent: #e8922f;
+  --surface: #152238;
+  --border: #2a3f5a;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ─── Layout Shell ─────────────────────── */
+.persona {
+  display: flex;
+  flex-direction: row;
+  width: 1200px;        /* 카드 전체 너비 */
+  height: 700px;        /* 카드 전체 높이 */
+  margin: 0 auto;    /* 화면 가운데 정렬 */
+  background: var(--bg);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+
+/* ─── Left Column: Image ───────────────── */
+.persona__image-col {
+  position: relative;
+  width: 60%;
+  height: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.persona__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  display: block;
+}
+
+.persona__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 27, 45, 0.95) 0%,
+    rgba(15, 27, 45, 0.4) 40%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* ─── Right Column: Content ────────────── */
+.persona__content-col {
+  position: relative;
+  width: 100%;
+  padding: 0 3rem 2.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* ─── About + Demographics Row ─────────── */
+.persona__top-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 3rem;
+
+  padding: 2.5rem 3rem;
+
+  margin-left: -3rem;
+  margin-right: -3rem;
+  margin-top: -2.5rem;
+
+  background-color: var(--surface);
+}
+
+.persona__about {
+  flex: 1 1 0%;
+  min-width: 0;
+  max-width: 520px;
+}
+
+.persona__about-text {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--fg);
+}
+
+/* ─── Section Headings ─────────────────── */
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+/* ─── Demographics Table ───────────────── */
+.demographics {
+  background-color: transparent;
+  flex-shrink: 0;
+  flex: 0 0 280px;
+  width: 280px;
+  min-width: 260px;
+}
+
+.demographics__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  gap: 1.5rem;
+}
+
+.demographics__row:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.demographics__label {
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.demographics__value {
+  font-size: 1.05rem;
+  color: var(--fg);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Literacy Dots */
+.literacy-dots {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.literacy-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #7ab648;
+}
+
+/* ─── Sections Grid ────────────────────── */
+.persona__sections-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 3rem;
+}
+
+.persona__sections-left,
+.persona__sections-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+/* ─── Bullet List ──────────────────────── */
+.bullet-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--fg);
+}
+
+.bullet-list__item + .bullet-list__item {
+  margin-top: 0.75rem;
+}
+
+.bullet-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  min-width: 7px;
+  border-radius: 50%;
+  background-color: #7ab648;
+  margin-top: 0.45rem;
+  flex-shrink: 0;
+}
+
+/* Screen-reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Responsive: Mobile (<640px) ──────── */
+@media (max-width: 639px) {
+  .persona__content-col {
+    padding: 1.5rem 1.25rem;
+    gap: 2rem;
+  }
+
+  .persona__top-row {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .demographics {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .persona__sections-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+/* ─── Responsive: Desktop (>=1024px) ───── */
+@media (min-width: 1024px) {
+  .persona {
+    flex-direction: row;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .persona__image-col {
+    width: 38%;
+    height: 100vh;
+    flex-shrink: 0;
+  }
+
+  .persona__image-text {
+    padding: 2.5rem 2.5rem 3rem;
+  }
+
+  .persona__name {
+    font-size: 4rem;
+  }
+
+  .persona__content-col {
+    width: 62%;
+    padding: 2.5rem 3rem;
+    gap: 2.5rem;
+    overflow-y: auto;
+    height: 100vh;
+  }
+}
+
+/* ─── Responsive: Large Desktop (>=1280px) */
+@media (min-width: 1280px) {
+  .persona__content-col {
+    padding: 3rem 3.5rem;
+  }
+
+  .demographics {
+    width: 300px;
+    min-width: 300px;
+  }
+
+  .persona__sections-grid {
+    gap: 0 4rem;
+  }
+}
